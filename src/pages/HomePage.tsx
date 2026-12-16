@@ -1,4 +1,6 @@
 
+import { Link } from 'react-router-dom';
+
 function HomePage() {
     return (
         <main>
@@ -51,12 +53,15 @@ function HomePage() {
                     />
                 </div>
             </section>
-            <section className="footer">
-                <p>&copy; 2026 HomePocket. All rights reserved.</p>
-                <div>
-                    <a href="/privacy">Privacy Policy</a>
-                </div>
-            </section>
+            <footer className="footer">
+                <p>© 2026 HomePocket. All rights reserved.</p>
+
+                <nav>
+                    <Link to="/about">About</Link>
+                    <Link to="/privacy">Privacy Policy</Link>
+                    <Link to="/contact">Contact Us</Link>
+                </nav>
+            </footer>
         </main>
     )
 }
