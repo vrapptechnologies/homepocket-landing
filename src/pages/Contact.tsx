@@ -1,27 +1,30 @@
+import { Link } from "react-router-dom";
 
 function Contact() {
     return (
-        <main className="privacy-page">
+        <main>
             <nav className="navbar">
-                <h2>🏡 HomePocket</h2>
+                <Link to="/"><h2>🏡 HomePocket</h2></Link>
+                <Link to="/early-access">Get Early Access</Link>
             </nav>
-            <h1>Contact Us</h1>
+            <section className="privacy-page">
+                <h1>Contact Us</h1>
+                <p>
+                    Have questions, suggestions or feedback about
+                    HomePocket? We'd love to hear from you.
+                </p>
 
-            <p>
-                Have questions, suggestions or feedback about
-                HomePocket? We'd love to hear from you.
-            </p>
+                <h2>Get in Touch</h2>
 
-            <h2>Get in Touch</h2>
+                <p>
+                    Email: vrapptechnologies@gmail.com
+                </p>
 
-            <p>
-                Email: vrapptechnologies@gmail.com
-            </p>
-
-            <p>
-                We're currently preparing HomePocket for
-                early access.
-            </p>
+                <p>
+                    We're currently preparing HomePocket for
+                    early access.
+                </p>
+            </section>
         </main>
     );
 }
