@@ -1,7 +1,81 @@
 
 import { Link } from 'react-router-dom';
+import { useEffect } from 'react'
 
 function HomePage() {
+
+    useEffect(() => {
+        const handleTallyMessage = (event: MessageEvent) => {
+            // Accept messages only from Tally
+            if (event.origin !== 'https://tally.so') return
+
+            if (typeof event.data !== 'string') return
+
+            if (!event.data.includes('Tally.FormSubmitted')) return
+
+            try {
+                const message = JSON.parse(event.data)
+
+                if (message.event !== 'Tally.FormSubmitted') return
+
+                const payload = message.payload
+
+                // Only track our HomePocket form
+                if (payload?.formId !== 'aOBVeX') return
+
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', 'generate_lead', {
+                        form_id: payload.formId,
+                        form_name: payload.formName
+                    })
+                }
+
+                console.log('HomePocket registration submitted!')
+            } catch (error) {
+                console.error('Unable to process Tally event', error)
+            }
+        }
+
+        window.addEventListener('message', handleTallyMessage)
+
+        return () => {
+            window.removeEventListener('message', handleTallyMessage)
+        }
+    }, []);
+
+    useEffect(() => {
+        const widgetScriptSrc = 'https://tally.so/widgets/embed.js'
+
+        const load = () => {
+            if (typeof window.Tally !== 'undefined') {
+                window.Tally.loadEmbeds()
+                return
+            }
+
+            document
+                .querySelectorAll<HTMLIFrameElement>(
+                    'iframe[data-tally-src]:not([src])'
+                )
+                .forEach((iframe) => {
+                    iframe.src = iframe.dataset.tallySrc || ''
+                })
+        }
+
+        if (typeof window.Tally !== 'undefined') {
+            load()
+            return
+        }
+
+        if (!document.querySelector(`script[src="${widgetScriptSrc}"]`)) {
+            const script = document.createElement('script')
+            script.src = widgetScriptSrc
+            script.onload = load
+            script.onerror = load
+            document.body.appendChild(script)
+        }
+    }, []);
+
+
     return (
         <main>
             <nav className="navbar">
@@ -68,13 +142,18 @@ function HomePage() {
                 </p>
 
                 <div className="form-container">
+
                     <iframe
-                        src="https://tally.so/embed/aOBVeX?alignLeft=1&hideTitle=1&transparentBackground=1"
+                        data-tally-src="https://tally.so/embed/aOBVeX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&formEventsForwarding=1"
+                        loading="lazy"
                         width="100%"
-                        height="650"
-                        frameBorder="0"
-                        title="HomePocket Early Access"
+                        height="1252"
+                        frameBorder={0}
+                        marginHeight={0}
+                        marginWidth={0}
+                        title="HomePocket – Early Access"
                     />
+
                 </div>
             </section>
             <footer className="footer">
