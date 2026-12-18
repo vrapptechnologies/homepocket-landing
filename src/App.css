@@ -54,7 +54,7 @@ body {
 .cta {
   display: inline-block;
   background: #245a42;
-  color: white;
+  color: white !important;
   padding: 15px 28px;
   border-radius: 8px;
   text-decoration: none;
