@@ -6,7 +6,20 @@ function HomePage() {
         <main>
             <nav className="navbar">
                 <h2>🏡 HomePocket</h2>
-                <a href="#early-access">Get Early Access</a>
+                <a
+                    className="cta"
+                    href="#early-access"
+                    onClick={() => {
+                        if (window.gtag) {
+                            window.gtag('event', 'early_access_click', {
+                                event_category: 'engagement',
+                                event_label: 'HomePocket signup CTA'
+                            });
+                        }
+                    }}
+                >
+                    Join Early Access
+                </a>
             </nav>
 
             <section className="hero">
@@ -23,7 +36,18 @@ function HomePage() {
                     receipts and warranty dates in one simple place.
                 </p>
 
-                <a className="cta" href="#early-access">
+                <a
+                    className="cta"
+                    href="#early-access"
+                    onClick={() => {
+                        if (window.gtag) {
+                            window.gtag('event', 'early_access_click', {
+                                event_category: 'engagement',
+                                event_label: 'HomePocket signup CTA'
+                            });
+                        }
+                    }}
+                >
                     Join Early Access
                 </a>
 
