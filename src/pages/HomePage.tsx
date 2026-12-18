@@ -4,35 +4,74 @@ import { useEffect } from 'react'
 
 function HomePage() {
 
+    // useEffect(() => {
+    //     const handleTallyMessage = (event: MessageEvent) => {
+    //         // Accept messages only from Tally
+    //         if (event.origin !== 'https://tally.so') return
+
+    //         if (typeof event.data !== 'string') return
+
+    //         if (!event.data.includes('Tally.FormSubmitted')) return
+
+    //         try {
+    //             const message = JSON.parse(event.data)
+
+    //             if (message.event !== 'Tally.FormSubmitted') return
+
+    //             const payload = message.payload
+
+    //             // Only track our HomePocket form
+    //             if (payload?.formId !== 'aOBVeX') return
+
+    //             if (typeof window.gtag === 'function') {
+    //                 window.gtag('event', 'generate_lead', {
+    //                     form_id: payload.formId,
+    //                     form_name: payload.formName
+    //                 })
+    //             }
+
+    //             console.log('HomePocket registration submitted!')
+    //         } catch (error) {
+    //             console.error('Unable to process Tally event', error)
+    //         }
+    //     }
+
+    //     window.addEventListener('message', handleTallyMessage)
+
+    //     return () => {
+    //         window.removeEventListener('message', handleTallyMessage)
+    //     }
+    // }, []);
+
+
     useEffect(() => {
         const handleTallyMessage = (event: MessageEvent) => {
-            // Accept messages only from Tally
             if (event.origin !== 'https://tally.so') return
 
-            if (typeof event.data !== 'string') return
+            let message = event.data
 
-            if (!event.data.includes('Tally.FormSubmitted')) return
+            if (typeof message === 'string') {
+                try {
+                    message = JSON.parse(message)
+                } catch {
+                    return
+                }
+            }
 
-            try {
-                const message = JSON.parse(event.data)
-
-                if (message.event !== 'Tally.FormSubmitted') return
-
-                const payload = message.payload
-
-                // Only track our HomePocket form
-                if (payload?.formId !== 'aOBVeX') return
-
+            if (
+                message?.event === 'Tally.FormSubmitted' &&
+                message?.payload?.formId === 'aOBVeX'
+            ) {
                 if (typeof window.gtag === 'function') {
                     window.gtag('event', 'generate_lead', {
-                        form_id: payload.formId,
-                        form_name: payload.formName
+                        form_id: 'aOBVeX',
+                        form_name: 'HomePocket Early Access'
                     })
-                }
 
-                console.log('HomePocket registration submitted!')
-            } catch (error) {
-                console.error('Unable to process Tally event', error)
+                    console.log('GA4 generate_lead event sent!')
+                } else {
+                    console.warn('Google Analytics gtag is not available')
+                }
             }
         }
 
@@ -41,7 +80,8 @@ function HomePage() {
         return () => {
             window.removeEventListener('message', handleTallyMessage)
         }
-    }, []);
+    }, [])
+
 
     useEffect(() => {
         const widgetScriptSrc = 'https://tally.so/widgets/embed.js'
